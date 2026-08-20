@@ -1,0 +1,101 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Sora:wght@400;600;700;800&display=swap');
+
+@import "tailwindcss";
+
+
+:root {
+  --brand-primary: #1D49B4;
+  --brand-secondary: #3D72C1;
+  --shadow-navy: #3B4B6F;
+  --accent-light: #9EB4E4;
+  --surface-bg: #F5F5F5;
+  --ambient-grey: #C2CAD9;
+  --text-primary: #000000;
+  --white: #FFFFFF;
+}
+
+@theme {
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-secondary: var(--brand-secondary);
+  --color-shadow-navy: var(--shadow-navy);
+  --color-accent-light: var(--accent-light);
+  --color-surface-bg: var(--surface-bg);
+  --color-ambient-grey: var(--ambient-grey);
+  --color-text-primary: var(--text-primary);
+  --color-white: var(--white);
+  --font-sans: 'Inter', 'Manrope', sans-serif;
+  --font-heading: 'Sora', 'Inter', sans-serif;
+}
+
+body {
+  background-color: var(--surface-bg);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+#root {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  text-align: left;
+  border-inline: none;
+}
+
+/* Glassmorphism helpers */
+.glass {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.glass-dark {
+  background: rgba(59, 75, 111, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* 3D Canvas wrapper */
+.canvas-container canvas {
+  display: block;
+}
+
+/* Animation utilities */
+@keyframes pulse-glow {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 0.8;
+  }
+}
+
+.pulse-glow {
+  animation: pulse-glow 2s infinite ease-in-out;
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--surface-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--ambient-grey);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--brand-secondary);
+}
